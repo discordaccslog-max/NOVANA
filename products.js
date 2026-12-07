@@ -64,15 +64,6 @@ const PRODUCTS = [
     sizes: ["One size"]
   },
   {
-    id: "starfall-varsity-jacket",
-    name: "Starfall Varsity Jacket",
-    category: "Outerwear",
-    price: 59.99,
-    image: "images/starfall-varsity-jacket.jpg",
-    desc: "Cream wool body with forest green leather sleeves and chenille star appliqués. Striped rib trims, snap front, slash pockets.",
-    sizes: ["S", "M", "L", "XL"]
-  },
-  {
     id: "ember-tech-anorak",
     name: "Ember Tech Anorak",
     category: "Outerwear",

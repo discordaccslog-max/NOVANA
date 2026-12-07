@@ -24,6 +24,14 @@
       cart = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(cart)) cart = [];
     } catch (e) { cart = []; }
+
+    // Drop saved items for products no longer in the catalogue, so a
+    // discontinued piece can't sit in an old cart with a dead image.
+    var before = cart.length;
+    cart = cart.filter(function (it) {
+      return PRODUCTS.some(function (p) { return p.id === it.id; });
+    });
+    if (cart.length !== before) saveCart();
   }
   function saveCart() {
     try { localStorage.setItem("novana-cart", JSON.stringify(cart)); } catch (e) {}
