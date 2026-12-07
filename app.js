@@ -131,6 +131,13 @@
     $("modalPrice").textContent = money(p.price);
     $("modalDesc").textContent = p.desc;
 
+    // A product with a Whop listing checks out there — Whop takes the size
+    // and the payment, so the on-site size picker would only ask twice.
+    var external = Boolean(p.buyUrl);
+    $("modalSizeLabel").hidden = external;
+    $("modalSizes").hidden = external;
+    $("modalAdd").textContent = external ? "Buy now on Whop" : "Add to cart";
+
     var box = $("modalSizes");
     box.innerHTML = "";
     p.sizes.forEach(function (s, i) {
@@ -279,6 +286,10 @@
 
   $("modalAdd").addEventListener("click", function () {
     if (!current) return;
+    if (current.buyUrl) {
+      window.open(current.buyUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
     addToCart(current, currentSize);
     closeModal();
     openCart();

@@ -11,6 +11,10 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 
+/* The display rules below would otherwise beat the UA stylesheet's
+   [hidden] { display:none }, leaving hidden elements visible. */
+[hidden]{display:none !important}
+
 html{scroll-behavior:smooth}
 
 body{

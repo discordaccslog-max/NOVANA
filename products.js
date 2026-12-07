@@ -16,7 +16,10 @@ const PRODUCTS = [
     price: 49.99,
     image: "images/faded-baggy-jeans.jpg",
     desc: "Light acid-wash denim with a relaxed baggy leg, contrast orange stitching and distressed knee blowouts. Five-pocket, button fly.",
-    sizes: ["28", "30", "32", "34", "36"]
+    sizes: ["28", "30", "32", "34", "36"],
+    // Live Whop listing. Products with a buyUrl check out on Whop and skip
+    // the on-site cart; Whop handles size selection and payment.
+    buyUrl: "https://whop.com/novanawear/faded-riot-baggy-jeans"
   },
   {
     id: "flame-boxy-tee",
