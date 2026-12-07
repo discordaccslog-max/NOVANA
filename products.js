@@ -7,7 +7,8 @@ const PRODUCTS = [
     price: 45.99,
     image: "images/pixel-knit-sweater.jpg",
     desc: "Chunky oversized crewneck in a blue, black and neon green pixel-camo jacquard. Dropped shoulders, ribbed collar, cuffs and hem.",
-    sizes: ["S", "M", "L", "XL"]
+    sizes: ["S", "M", "L", "XL"],
+    buyUrl: "https://whop.com/checkout/plan_ZvBcPoGwfOSqr"
   },
   {
     id: "faded-baggy-jeans",
