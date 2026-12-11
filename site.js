@@ -17,15 +17,9 @@ const SITE = {
   // REPLACE — a mailbox you actually monitor.
   email: "support@novana.photo",
 
-  // REPLACE — the legal entity that takes the money. If you trade as a
-  // sole proprietor this is your own name, optionally "trading as NOVANA".
   legalName: "NOVANA",
 
-  // REPLACE — your registered business address. A real postal address is
-  // required by card network rules and by consumer law in the US, UK and
-  // EU. Deliberately left as a marker: a plausible invented address would
-  // go live unnoticed, and a wrong one is worse than an obvious gap.
-  address: "[REGISTERED BUSINESS ADDRESS — REPLACE BEFORE TAKING PAYMENTS]",
+  address: "111 E Pigeon Plum Dr, Apt 102, Jupiter, FL 33458, United States",
 
   supportHours: "Monday to Friday, 9am – 5pm Eastern Time",
   responseTime: "one business day",

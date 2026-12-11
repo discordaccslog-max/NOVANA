@@ -104,10 +104,10 @@ const PRODUCTS = [
       ["Cleaning pen", "Retractable carbon tip"],
       ["Solution", "30 ml, alcohol-free, non-streaking"],
       ["Cloths", "Three microfibre, washable"],
-      ["Swabs", "Ten sealed, lint-free"],
+      ["Swabs", "Three sealed, lint-free"],
       ["Case", "Zippered, 16 × 11 × 5 cm"]
     ],
-    inBox: ["Air blower", "Carbon cleaning pen", "30 ml solution", "Three microfibre cloths", "Ten lint-free swabs", "Zip case"]
+    inBox: ["Air blower", "Carbon cleaning pen", "30 ml solution", "Three microfibre cloths", "Three lint-free swabs", "Zip case"]
   },
   {
     id: "rapidcard-v90-128",
