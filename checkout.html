@@ -196,12 +196,47 @@
       <p class="sub">Final step.</p>
 
       <div class="payment-pending">
-        <h3>Payment is not connected yet</h3>
-        <p>This store is not able to take card details or process a payment at the moment,
-           and no money can change hands here.</p>
-        <p>Your order details are held in this browser only. Nothing has been sent to us and
+        <h3>Checkout coming soon</h3>
+        <p>The card fields below are <strong>placeholder card fields</strong>. They are
+           switched off, nothing can be typed into them, and no payment can be taken.</p>
+        <p>Your order details stay in this browser. Nothing has been sent to us and
            nothing has been charged.</p>
       </div>
+
+      <fieldset class="card-form" disabled aria-describedby="card-form-note">
+        <legend class="label">Card details <span class="tag">Placeholder</span></legend>
+
+        <div class="field">
+          <label for="card-name">Name on card</label>
+          <input type="text" id="card-name" placeholder="Name as printed on the card" autocomplete="off" disabled>
+        </div>
+        <div class="field">
+          <label for="card-number">Card number</label>
+          <input type="text" id="card-number" placeholder="0000 0000 0000 0000" autocomplete="off" inputmode="none" disabled>
+        </div>
+        <div class="row-3">
+          <div class="field">
+            <label for="card-exp">Expiry</label>
+            <input type="text" id="card-exp" placeholder="MM / YY" autocomplete="off" inputmode="none" disabled>
+          </div>
+          <div class="field">
+            <label for="card-cvc">Security code</label>
+            <input type="text" id="card-cvc" placeholder="CVC" autocomplete="off" inputmode="none" disabled>
+          </div>
+          <div class="field">
+            <label for="card-zip">Postal code</label>
+            <input type="text" id="card-zip" placeholder="ZIP" autocomplete="off" inputmode="none" disabled>
+          </div>
+        </div>
+
+        <button class="btn full" type="button" id="pay-btn" disabled>Pay <span id="pay-total"></span></button>
+      </fieldset>
+
+      <p class="small muted" id="card-form-note" style="margin-top:14px">
+        These inputs are disabled placeholders shown to lay out the page. Do not enter real
+        card details anywhere on this site until a payment provider is connected and this
+        notice is gone.
+      </p>
 
       <div class="actions">
         <button class="btn ghost" type="button" data-back="review">Back to review</button>

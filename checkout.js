@@ -224,6 +224,10 @@
     $("sum-subtotal").textContent = Cart.money(Cart.subtotal());
     $("sum-shipping").textContent = items.length === 0 ? "—" : (ship === 0 ? "Free" : Cart.money(ship));
     $("sum-total").textContent = Cart.money(Cart.total());
+
+    // Shown on the disabled placeholder pay button, for layout only.
+    var payTotal = $("pay-total");
+    if (payTotal) payTotal.textContent = Cart.money(Cart.total());
     $("sum-note").textContent =
       "Dispatched within " + SITE.dispatchTime + ". " +
       SITE.returnDays + "-day returns. Sales tax, and any import duty outside the United States, " +
