@@ -11,20 +11,24 @@ Open `index.html` in a browser, or serve the folder:
 
 Then visit http://localhost:8000
 
-## Before taking real payments
+## Business details
 
-Three values in `site.js` must be replaced with your real details. They are
-marked `REPLACE` in that file. Card networks require a real postal address and
-a monitored contact address, and the policy pages read from these values:
+Three values in `site.js` are the ones a card processor checks and a customer
+needs in order to reach you. All three are set. The header, footer, contact
+page and all four policy pages read from them, so change a value here and the
+whole site follows:
 
-| Field | What it must be |
+| Field | Current value |
 | --- | --- |
-| `SITE.email` | A mailbox you actually monitor |
-| `SITE.legalName` | The legal entity that receives the money |
-| `SITE.address` | Your registered business address |
+| `SITE.email` | fuusefnshop@gmail.com |
+| `SITE.legalName` | NOVANA |
+| `SITE.address` | 111 E Pigeon Plum Dr, Apt 102, Jupiter, FL 33458 |
 
-The address is deliberately left as a visible marker rather than a plausible
-invented address, so it cannot go live unnoticed.
+The support address is published on the contact page and in the returns,
+shipping, privacy and terms pages as the route for returns, complaints and
+data requests, so it needs to be a mailbox that is actually read.
+
+## Before taking real payments
 
 Payment is not wired to any provider. The checkout collects contact, shipping
 and billing details, then stops at a payment step that states plainly that no

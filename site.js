@@ -5,17 +5,17 @@
  *  value here and it updates the header, footer, policy pages, contact
  *  page and checkout at once.
  *
- *  Three fields must be your real, verifiable details before you accept
- *  live payments. They are the ones a card processor checks and a
- *  customer needs in order to reach you. They are marked REPLACE.
+ *  email, legalName and address are the details a card processor checks
+ *  and a customer needs in order to reach you. They are set to real
+ *  values. If any of them changes, change it here and the whole site
+ *  follows.
  * ─────────────────────────────────────────────────────────────────────
  */
 const SITE = {
   name: "NOVANA",
   tagline: "Photography equipment, chosen and tested.",
 
-  // REPLACE — a mailbox you actually monitor.
-  email: "support@novana.photo",
+  email: "fuusefnshop@gmail.com",
 
   legalName: "NOVANA",
 
