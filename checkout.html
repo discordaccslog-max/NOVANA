@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — NOVANA</title>
+<meta name="description" content="Checkout for your NOVANA order.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout.html">
+
+<header class="header" data-site-header></header>
+
+<main class="checkout">
+  <div>
+    <nav class="steps" id="steps" aria-label="Checkout progress"></nav>
+
+    <!-- 1. Contact -->
+    <section class="panel" id="step-contact" data-step="contact">
+      <h2>Contact</h2>
+      <p class="sub">We use this to send your order confirmation and tracking.</p>
+      <form novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="hint">for delivery questions</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="marketing" name="marketing">
+          <span>Email me occasionally about new equipment. Optional, and you can unsubscribe from any email. We never pass your address to anyone else.</span>
+        </label>
+        <div class="actions">
+          <a class="btn ghost" href="index.html">Back to shop</a>
+          <button class="btn" type="button" data-next="shipping">Continue to shipping</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. Shipping address -->
+    <section class="panel" id="step-shipping" data-step="shipping" hidden>
+      <h2>Shipping address</h2>
+      <p class="sub">Where the equipment should be delivered.</p>
+      <form novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="ship-first">First name</label>
+            <input type="text" id="ship-first" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="ship-last">Last name</label>
+            <input type="text" id="ship-last" autocomplete="family-name" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ship-company">Company <span class="hint">optional</span></label>
+          <input type="text" id="ship-company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="ship-line1">Address</label>
+          <input type="text" id="ship-line1" autocomplete="address-line1" required>
+        </div>
+        <div class="field">
+          <label for="ship-line2">Apartment, suite, unit <span class="hint">optional</span></label>
+          <input type="text" id="ship-line2" autocomplete="address-line2">
+        </div>
+        <div class="row-3">
+          <div class="field">
+            <label for="ship-city">City</label>
+            <input type="text" id="ship-city" autocomplete="address-level2" required>
+          </div>
+          <div class="field">
+            <label for="ship-state">State / Province</label>
+            <input type="text" id="ship-state" autocomplete="address-level1" required>
+          </div>
+          <div class="field">
+            <label for="ship-zip">Postal code</label>
+            <input type="text" id="ship-zip" autocomplete="postal-code" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ship-country">Country</label>
+          <select id="ship-country" autocomplete="country" required></select>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" type="button" data-back="contact">Back</button>
+          <button class="btn" type="button" data-next="billing">Continue to billing</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. Billing address -->
+    <section class="panel" id="step-billing" data-step="billing" hidden>
+      <h2>Billing address</h2>
+      <p class="sub">This must match the address your card is registered to.</p>
+      <form novalidate>
+        <label class="check">
+          <input type="checkbox" id="same-as-shipping" checked>
+          <span>Billing address is the same as my shipping address</span>
+        </label>
+
+        <div id="billing-fields" hidden>
+          <div class="row">
+            <div class="field">
+              <label for="bill-first">First name</label>
+              <input type="text" id="bill-first" autocomplete="billing given-name">
+            </div>
+            <div class="field">
+              <label for="bill-last">Last name</label>
+              <input type="text" id="bill-last" autocomplete="billing family-name">
+            </div>
+          </div>
+          <div class="field">
+            <label for="bill-line1">Address</label>
+            <input type="text" id="bill-line1" autocomplete="billing address-line1">
+          </div>
+          <div class="field">
+            <label for="bill-line2">Apartment, suite, unit <span class="hint">optional</span></label>
+            <input type="text" id="bill-line2" autocomplete="billing address-line2">
+          </div>
+          <div class="row-3">
+            <div class="field">
+              <label for="bill-city">City</label>
+              <input type="text" id="bill-city" autocomplete="billing address-level2">
+            </div>
+            <div class="field">
+              <label for="bill-state">State / Province</label>
+              <input type="text" id="bill-state" autocomplete="billing address-level1">
+            </div>
+            <div class="field">
+              <label for="bill-zip">Postal code</label>
+              <input type="text" id="bill-zip" autocomplete="billing postal-code">
+            </div>
+          </div>
+          <div class="field">
+            <label for="bill-country">Country</label>
+            <select id="bill-country" autocomplete="billing country"></select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn ghost" type="button" data-back="shipping">Back</button>
+          <button class="btn" type="button" data-next="review">Continue to review</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. Review -->
+    <section class="panel" id="step-review" data-step="review" hidden>
+      <h2>Review your order</h2>
+      <p class="sub">Check everything below before continuing to payment.</p>
+
+      <div class="review-block">
+        <button class="edit" type="button" data-back="contact">Edit</button>
+        <h4>Contact</h4>
+        <p id="rev-contact"></p>
+      </div>
+      <div class="review-block">
+        <button class="edit" type="button" data-back="shipping">Edit</button>
+        <h4>Shipping to</h4>
+        <p id="rev-shipping"></p>
+      </div>
+      <div class="review-block">
+        <button class="edit" type="button" data-back="billing">Edit</button>
+        <h4>Billing address</h4>
+        <p id="rev-billing"></p>
+      </div>
+      <div class="review-block">
+        <h4>Items</h4>
+        <p id="rev-items"></p>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="agree">
+        <span>I have read and agree to the <a href="terms.html" target="_blank">Terms of Service</a>,
+        the <a href="privacy.html" target="_blank">Privacy Policy</a> and the
+        <a href="returns.html" target="_blank">Returns &amp; Refunds Policy</a>.</span>
+      </label>
+      <span class="err" id="agree-err" hidden>Please accept the terms to continue.</span>
+
+      <div class="actions">
+        <button class="btn ghost" type="button" data-back="billing">Back</button>
+        <button class="btn" type="button" data-next="payment">Continue to payment</button>
+      </div>
+    </section>
+
+    <!-- 5. Payment -->
+    <section class="panel" id="step-payment" data-step="payment" hidden>
+      <h2>Payment</h2>
+      <p class="sub">Final step.</p>
+
+      <div class="payment-pending">
+        <h3>Payment is not connected yet</h3>
+        <p>This store is not able to take card details or process a payment at the moment,
+           and no money can change hands here.</p>
+        <p>Your order details are held in this browser only. Nothing has been sent to us and
+           nothing has been charged.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" type="button" data-back="review">Back to review</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- order summary -->
+  <aside class="summary" aria-label="Order summary">
+    <h3>Order summary</h3>
+    <div id="sum-items"></div>
+    <div class="sum-line"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+    <div class="sum-line"><span id="sum-ship-label">Shipping</span><span id="sum-shipping">—</span></div>
+    <div class="sum-line"><span>Sales tax</span><span class="muted">Calculated at payment</span></div>
+    <div class="sum-line total"><span>Total</span><span id="sum-total">$0.00</span></div>
+    <p class="muted small" style="margin-top:14px" id="sum-note"></p>
+  </aside>
+</main>
+
+<footer class="footer" data-site-footer></footer>
+
+<script src="site.js"></script>
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>

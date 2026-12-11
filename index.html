@@ -3,87 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVANA — Streetwear</title>
-<meta name="description" content="NOVANA. Oversized knits, washed denim, tech outerwear and accessories. Limited streetwear drops.">
+<title>NOVANA — Photography Equipment</title>
+<meta name="description" content="NOVANA sells a short, tested range of photography equipment: tripods, filters, lighting, bags, straps, storage and remotes. Free shipping over $75, 30-day returns.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;550;600;650;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="index.html">
 
-<header class="header">
-  <div class="wrap header-inner">
-    <a href="#" class="logo">NOVANA</a>
-    <nav class="nav">
-      <a href="#shop">Shop</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
-      Cart <span class="cart-count" id="cartCount">0</span>
-    </button>
-  </div>
-</header>
+<header class="header" data-site-header></header>
 
 <section class="hero">
-  <div class="wrap hero-inner">
-    <p class="eyebrow">Drop 01 — Out now</p>
-    <h1>Built for the<br>street, not the<br>runway.</h1>
-    <p class="hero-sub">Oversized knits, washed denim and tech outerwear. Made in small runs — when it's gone, it's gone.</p>
-    <a href="#shop" class="btn">Shop the drop</a>
+  <div class="wrap">
+    <h1>Photography equipment, chosen and tested.</h1>
+    <p>We stock a short range rather than a long one. Every item here is something we use ourselves, with the specifications written out in full so you can check it fits your camera before you buy.</p>
+    <a href="#shop" class="btn">Browse the range</a>
+    <div class="hero-points">
+      <span>Free shipping over $75</span>
+      <span>30-day returns</span>
+      <span>2-year warranty</span>
+      <span>Dispatched in one business day</span>
+    </div>
   </div>
 </section>
 
-<section class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>FREE SHIPPING OVER $100 ★ LIMITED RUNS ★ 30-DAY RETURNS ★ NEW DROPS MONTHLY ★ FREE SHIPPING OVER $100 ★ LIMITED RUNS ★ 30-DAY RETURNS ★ NEW DROPS MONTHLY ★</span>
-    <span>FREE SHIPPING OVER $100 ★ LIMITED RUNS ★ 30-DAY RETURNS ★ NEW DROPS MONTHLY ★ FREE SHIPPING OVER $100 ★ LIMITED RUNS ★ 30-DAY RETURNS ★ NEW DROPS MONTHLY ★</span>
-  </div>
-</section>
-
-<main id="shop" class="wrap shop">
+<main id="shop" class="shop">
   <div class="shop-head">
-    <h2>All products</h2>
+    <h2>All equipment</h2>
     <div class="filters" id="filters"></div>
   </div>
   <div class="grid" id="grid"></div>
 </main>
 
-<section id="about" class="about">
-  <div class="wrap about-inner">
-    <h2>About NOVANA</h2>
-    <p>NOVANA is an independent streetwear label. We design in small batches, print in-house and keep the runs short so the pieces stay rare. Heavyweight cotton, real hardware, boxy fits — no filler.</p>
-    <div class="about-cols">
-      <div><h3>Small runs</h3><p>Every piece is capped. Once a size sells out we move on to the next drop.</p></div>
-      <div><h3>Heavy fabric</h3><p>400+ GSM fleece, 14oz denim and garment-dyed cotton that holds its shape.</p></div>
-      <div><h3>Easy returns</h3><p>30 days, unworn, tags on. No questions, no restocking fee.</p></div>
+<section class="trust">
+  <div class="trust-inner">
+    <div>
+      <h3>Full specifications</h3>
+      <p>Thread sizes, weights, capacities and mounts are listed on every product, so you can confirm compatibility before ordering.</p>
+    </div>
+    <div>
+      <h3>Returns without argument</h3>
+      <p>Thirty days from delivery. If the item is unused and complete, you get the full price back, including original shipping.</p>
+    </div>
+    <div>
+      <h3>Two-year warranty</h3>
+      <p>Manufacturing faults are repaired or replaced for two years. This is in addition to your legal rights, not instead of them.</p>
+    </div>
+    <div>
+      <h3>A real person replies</h3>
+      <p>Email us about compatibility and you will get an answer from someone who has used the equipment, usually within one business day.</p>
     </div>
   </div>
 </section>
 
-<footer id="contact" class="footer">
-  <div class="wrap footer-inner">
-    <div>
-      <p class="logo">NOVANA</p>
-      <p class="muted">Independent streetwear. Est. 2026.</p>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p class="muted">hello@novana.store</p>
-      <p class="muted">Mon–Fri, 9–5</p>
-    </div>
-    <div>
-      <h4>Help</h4>
-      <p class="muted">Shipping &amp; returns</p>
-      <p class="muted">Size guide</p>
-      <p class="muted">Track order</p>
-    </div>
-  </div>
-  <p class="copyright">© 2026 NOVANA. All rights reserved.</p>
-</footer>
+<footer class="footer" data-site-footer></footer>
 
-<!-- Product quick view -->
 <div class="overlay" id="overlay"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -95,14 +70,15 @@
       <h3 id="modalTitle"></h3>
       <p class="price" id="modalPrice"></p>
       <p class="desc" id="modalDesc"></p>
-      <p class="label" id="modalSizeLabel">Size</p>
-      <div class="sizes" id="modalSizes"></div>
+      <p class="label">Specifications</p>
+      <table class="spec-table"><tbody id="modalSpecs"></tbody></table>
+      <p class="label">In the box</p>
+      <ul class="inbox" id="modalInBox"></ul>
       <button class="btn full" id="modalAdd">Add to cart</button>
     </div>
   </div>
 </div>
 
-<!-- Cart drawer -->
 <aside class="cart" id="cart" aria-label="Shopping cart">
   <div class="cart-head">
     <h3>Your cart</h3>
@@ -111,14 +87,16 @@
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-foot">
     <div class="cart-total"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
-    <p class="muted small">Shipping and taxes calculated at checkout.</p>
-    <button class="btn full" id="checkoutBtn">Checkout</button>
+    <p class="muted small" id="cartShipNote">Shipping calculated at checkout.</p>
+    <a class="btn full" id="checkoutBtn" href="checkout.html" style="margin-top:14px">Checkout</a>
   </div>
 </aside>
 
 <div class="toast" id="toast"></div>
 
+<script src="site.js"></script>
 <script src="products.js"></script>
+<script src="cart.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
