@@ -215,11 +215,6 @@
       box.appendChild(row);
     });
 
-    // The shared header is rendered by site.js and has no drawer here,
-    // so keep its badge in step with the summary.
-    var badge = $("cartCount");
-    if (badge) badge.textContent = Cart.count();
-
     var ship = Cart.shipping();
     $("sum-subtotal").textContent = Cart.money(Cart.subtotal());
     $("sum-shipping").textContent = items.length === 0 ? "—" : (ship === 0 ? "Free" : Cart.money(ship));
@@ -274,12 +269,8 @@
       if (this.checked) $("agree-err").hidden = true;
     });
 
-    // On this page the cart button goes back to the shop to add more.
-    var cartBtn = $("cartBtn");
-    if (cartBtn) {
-      cartBtn.setAttribute("aria-label", "Back to the shop");
-      cartBtn.addEventListener("click", function () { window.location.href = "index.html"; });
-    }
+    // Only claim an encrypted connection when the page really has one.
+    $("https-point").hidden = window.location.protocol !== "https:";
 
     renderSummary();
     show("contact");

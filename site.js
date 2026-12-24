@@ -33,8 +33,36 @@ const SITE = {
   freeShippingOver: 75,
   flatShipping: 6.95,
   dispatchTime: "one business day",
-  currency: "USD"
+  currency: "USD",
+
+  // Card brands shown as "We accept" marks in the footer, cart and
+  // checkout. Each key needs images/cards/<key>.svg. When a payment
+  // provider is connected, keep this list to the brands it accepts.
+  cardBrands: [
+    { key: "visa",       name: "Visa" },
+    { key: "mastercard", name: "Mastercard" },
+    { key: "amex",       name: "American Express" },
+    { key: "discover",   name: "Discover" }
+  ]
 };
+
+/* ── card brand marks ───────────────────────────────────────────────── */
+
+function cardBrandsHTML(extraClass) {
+  var names = SITE.cardBrands.map(function (b) { return b.name; }).join(", ");
+  return '<ul class="card-brands' + (extraClass ? " " + extraClass : "") +
+      '" aria-label="Cards we accept: ' + names + '">' +
+    SITE.cardBrands.map(function (b) {
+      return '<li><img src="images/cards/' + b.key + '.svg" alt="' + b.name +
+        '" title="' + b.name + '" width="38" height="24" loading="lazy"></li>';
+    }).join("") +
+  '</ul>';
+}
+
+var LOCK_ICON =
+  '<svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">' +
+    '<path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1zm2 5H6V4.5a2 2 0 1 1 4 0V6zm-2 3a1.25 1.25 0 0 1 .75 2.25V12.5h-1.5v-1.25A1.25 1.25 0 0 1 8 9z"/>' +
+  '</svg>';
 
 /* ── shared header and footer ───────────────────────────────────────── */
 
@@ -46,7 +74,16 @@ function renderChrome() {
   var page = document.body.getAttribute("data-page") || "";
 
   var header = document.querySelector("[data-site-header]");
-  if (header) {
+  if (header && header.getAttribute("data-site-header") === "secure") {
+    // Checkout: a focused header with no store navigation, so the only
+    // ways out are an explicit "back to shop" or finishing the order.
+    header.innerHTML =
+      '<div class="wrap header-inner">' +
+        '<a href="index.html" class="logo">' + SITE.name + '</a>' +
+        '<span class="secure-badge">' + LOCK_ICON + 'Secure checkout</span>' +
+        '<a class="back-link" href="index.html">&larr; Back to shop</a>' +
+      '</div>';
+  } else if (header) {
     header.innerHTML =
       '<div class="wrap header-inner">' +
         '<a href="index.html" class="logo">' + SITE.name + '</a>' +
@@ -88,6 +125,9 @@ function renderChrome() {
           '<p class="muted address">' + SITE.address + '</p>' +
         '</div>' +
       '</div>' +
+      '<div class="wrap footer-pay">' +
+        '<span class="footer-pay-label">We accept</span>' + cardBrandsHTML() +
+      '</div>' +
       '<p class="copyright">© ' + new Date().getFullYear() + ' ' + SITE.legalName +
         '. All rights reserved. Prices in ' + SITE.currency + '.</p>';
   }
@@ -123,7 +163,16 @@ function fillSiteValues() {
   });
 }
 
+/* Any element marked data-card-brands gets the row of card marks. */
+function fillCardBrands() {
+  var nodes = document.querySelectorAll("[data-card-brands]");
+  Array.prototype.forEach.call(nodes, function (el) {
+    el.innerHTML = cardBrandsHTML(el.getAttribute("data-card-brands"));
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   renderChrome();
   fillSiteValues();
+  fillCardBrands();
 });
