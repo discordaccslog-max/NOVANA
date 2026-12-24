@@ -283,6 +283,7 @@ h1,h2,h3,h4{line-height:1.2;letter-spacing:-.015em;font-weight:600}
 .secure-points li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-size:12px}
 .secure-points a{color:var(--accent);text-underline-offset:3px;display:inline-block;max-width:100%;overflow-wrap:anywhere}
 
+.product-pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;margin-top:16px}
 .cart-pay{display:flex;justify-content:center;margin-top:14px}
 
 /* ---------- footer ---------- */
