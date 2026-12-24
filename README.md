@@ -42,8 +42,9 @@ pass through this site's code.
 ## Card brand logos
 
 Visa, Mastercard, American Express and Discover marks appear in the footer of
-every page, under the cart drawer's checkout button, on the payment step and in
-the checkout's order summary. The list lives in `SITE.cardBrands` in `site.js`
+every page, under "Add to cart" in the product detail view, under the cart
+drawer's checkout button, on the first (contact) and last (payment) checkout
+steps and in the checkout's order summary. The list lives in `SITE.cardBrands` in `site.js`
 and each entry uses `images/cards/<key>.svg`. Once a provider is connected,
 trim the list to the brands it actually accepts for your account.
 
