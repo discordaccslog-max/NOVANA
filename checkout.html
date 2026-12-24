@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkout — NOVANA</title>
-<meta name="description" content="Checkout for your NOVANA order.">
+<title>Secure Checkout — NOVANA</title>
+<meta name="description" content="Secure checkout for your NOVANA order.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,10 +13,14 @@
 </head>
 <body data-page="checkout.html">
 
-<header class="header" data-site-header></header>
+<header class="header" data-site-header="secure"></header>
 
 <main class="checkout">
   <div>
+    <div class="checkout-head">
+      <h1>Secure checkout</h1>
+      <p class="muted small">Five short steps. You can go back and change anything before the final step.</p>
+    </div>
     <nav class="steps" id="steps" aria-label="Checkout progress"></nav>
 
     <!-- 1. Contact -->
@@ -195,6 +199,11 @@
       <h2>Payment</h2>
       <p class="sub">Final step.</p>
 
+      <div class="accepted">
+        <span class="accepted-label">Accepted cards</span>
+        <div data-card-brands></div>
+      </div>
+
       <div class="payment-pending">
         <h3>Checkout coming soon</h3>
         <p>The card fields below are <strong>placeholder card fields</strong>. They are
@@ -212,7 +221,10 @@
         </div>
         <div class="field">
           <label for="card-number">Card number</label>
-          <input type="text" id="card-number" placeholder="0000 0000 0000 0000" autocomplete="off" inputmode="none" disabled>
+          <div class="card-number-wrap">
+            <input type="text" id="card-number" placeholder="0000 0000 0000 0000" autocomplete="off" inputmode="none" disabled>
+            <div class="card-number-brands" data-card-brands="mini" aria-hidden="true"></div>
+          </div>
         </div>
         <div class="row-3">
           <div class="field">
@@ -253,6 +265,17 @@
     <div class="sum-line"><span>Sales tax</span><span class="muted">Calculated at payment</span></div>
     <div class="sum-line total"><span>Total</span><span id="sum-total">$0.00</span></div>
     <p class="muted small" style="margin-top:14px" id="sum-note"></p>
+
+    <div class="secure-box">
+      <p class="secure-title"><svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1zm2 5H6V4.5a2 2 0 1 1 4 0V6zm-2 3a1.25 1.25 0 0 1 .75 2.25V12.5h-1.5v-1.25A1.25 1.25 0 0 1 8 9z"/></svg>Secure checkout</p>
+      <ul class="secure-points">
+        <li id="https-point" hidden>This page is served over an encrypted (HTTPS) connection.</li>
+        <li><span data-site-returndays></span>-day returns on unused, complete items.</li>
+        <li><span data-site-warranty></span>-year warranty against manufacturing faults.</li>
+        <li>Questions about an order? <a data-site-email></a></li>
+      </ul>
+      <div data-card-brands></div>
+    </div>
   </aside>
 </main>
 

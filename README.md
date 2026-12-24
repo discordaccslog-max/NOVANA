@@ -34,12 +34,33 @@ Payment is not wired to any provider. The checkout collects contact, shipping
 and billing details, then stops at a payment step that states plainly that no
 card details are taken and nothing is charged.
 
+The card fields on the payment step are disabled placeholders that lay out
+the page. When a provider is connected, replace them with the provider's own
+hosted card fields rather than enabling these inputs, so card numbers never
+pass through this site's code.
+
+## Card brand logos
+
+Visa, Mastercard, American Express and Discover marks appear in the footer of
+every page, under the cart drawer's checkout button, on the payment step and in
+the checkout's order summary. The list lives in `SITE.cardBrands` in `site.js`
+and each entry uses `images/cards/<key>.svg`. Once a provider is connected,
+trim the list to the brands it actually accepts for your account.
+
+## Secure checkout page
+
+`checkout.html` uses a focused header (logo, a "Secure checkout" badge and a
+link back to the shop) instead of the store navigation. The order summary
+carries a secure checkout box with returns, warranty and contact points. Its
+line about an encrypted connection only appears when the page is served over
+HTTPS, so it is never claimed on a plain-HTTP copy.
+
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Home and shop — hero, product grid, detail modal, cart drawer |
-| `checkout.html` | Five-step checkout: contact, shipping, billing, review, payment |
+| `checkout.html` | Secure five-step checkout: contact, shipping, billing, review, payment |
 | `returns.html` `shipping.html` `privacy.html` `terms.html` `contact.html` | Policy and contact pages |
 | `site.js` | Business details, shared header and footer, policy value filling |
 | `products.js` | The catalogue — name, price, specifications, what's in the box |
@@ -48,6 +69,7 @@ card details are taken and nothing is charged.
 | `checkout.js` | Checkout steps and validation |
 | `chrome-cart.js` | Cart button on pages without the drawer |
 | `images/` | Product photography |
+| `images/cards/` | Card brand marks used by `SITE.cardBrands` |
 
 ## Editing the catalogue
 
